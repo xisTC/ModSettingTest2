@@ -8,6 +8,8 @@ using ModSetting.Api;
 namespace ModSettingTest2 {
     public class ModBehaviour: Duckov.Modding.ModBehaviour {
         private SettingsBuilder settingsBuilder;
+        
+
         private void OnDisable() {
             Setting.Clear();
         }
@@ -29,6 +31,7 @@ namespace ModSettingTest2 {
                     settingsBuilder.RemoveUI("S2", result => { Debug.Log($"移除{(result ? "成功" : "失败")}"); });
                 });
         }
+        //因为引用dll，必须先启用ModSetting，所以下面这个函数添加UI就够了
         protected override void OnAfterSetup() {
             //此mod，Setup后,尝试进行初始化
             //先从ModSetting中读取配置
